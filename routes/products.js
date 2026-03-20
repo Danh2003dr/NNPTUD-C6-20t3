@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 let slugify = require('slugify')
 let productSchema = require('../schemas/products')
+let inventorySchema = require('../schemas/inventories')
 //mongoose --- mongoDB
 
 /* GET users listing. */
@@ -66,6 +67,14 @@ router.post('/', async function (req, res, next) {
       images: req.body.images
     })
     await newObj.save()
+
+    // Each new product must have exactly one inventory document.
+    await inventorySchema.create({
+      product: newObj._id,
+      stock: 0,
+      reserved: 0,
+      soldCount: 0,
+    })
     res.send(newObj);
   } catch (error) {
     res.status(404).send(error.message);

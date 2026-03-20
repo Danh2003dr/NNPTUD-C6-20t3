@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Inventory API (Mongoose)",
+    "description": "Collection for testing stock/add, reservation, sold flows.",
+    "_postman_id": "a8c8c0e0-6d9a-4c7e-9f1f-6d8d0a8f5e11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "categoryId", "value": "PUT_CATEGORY_ID_HERE" },
+    { "key": "productId", "value": "PUT_PRODUCT_ID_HERE" },
+    { "key": "inventoryId", "value": "PUT_INVENTORY_ID_HERE" }
+  ],
+  "item": [
+    {
+      "name": "Products (create product -> auto create inventory)",
+      "item": [
+        {
+          "name": "POST /api/v1/products",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/products", "host": ["{{baseUrl}}"], "path": ["api", "v1", "products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Laptop A\",\n  \"price\": 100,\n  \"description\": \"Product for inventory test\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"images\": [\"https://smithcodistributing.com/wp-content/themes/hello-elementor/assets/default_product.png\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventories",
+      "item": [
+        {
+          "name": "GET /api/v1/inventories",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/inventories", "host": ["{{baseUrl}}"], "path": ["api", "v1", "inventories"] }
+          }
+        },
+        {
+          "name": "GET /api/v1/inventories/:id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/inventories/{{inventoryId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "inventories", "{{inventoryId}}"] }
+          }
+        },
+        {
+          "name": "POST /api/v1/inventories/stock/add",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/inventories/stock/add", "host": ["{{baseUrl}}"], "path": ["api", "v1", "inventories", "stock", "add"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"{{productId}}\",\n  \"quantity\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/v1/inventories/stock/remove",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/inventories/stock/remove", "host": ["{{baseUrl}}"], "path": ["api", "v1", "inventories", "stock", "remove"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"{{productId}}\",\n  \"quantity\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/v1/inventories/reservation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/inventories/reservation", "host": ["{{baseUrl}}"], "path": ["api", "v1", "inventories", "reservation"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"{{productId}}\",\n  \"quantity\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/v1/inventories/sold",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/inventories/sold", "host": ["{{baseUrl}}"], "path": ["api", "v1", "inventories", "sold"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product\": \"{{productId}}\",\n  \"quantity\": 2\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
